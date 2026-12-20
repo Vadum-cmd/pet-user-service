@@ -1,6 +1,10 @@
 package com.example.user_service.service;
 
-import com.example.user_service.dto.*;
+import com.example.user_service.dto.RegisterUserRequest;
+import com.example.user_service.dto.SavedAddressRequest;
+import com.example.user_service.dto.SavedAddressResponse;
+import com.example.user_service.dto.UpdateUserRequest;
+import com.example.user_service.dto.UserResponse;
 import com.example.user_service.mapper.*;
 import com.example.user_service.model.SavedAddress;
 import com.example.user_service.model.User;
