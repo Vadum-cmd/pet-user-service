@@ -12,6 +12,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
@@ -29,6 +32,7 @@ public class UserController {
     @ApiResponse(responseCode = "400", description = "Invalid request body")
     @PostMapping("/register")
     public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterUserRequest request) {
+    	log.info("POST /api/users/register");
         UserResponse response = userService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -37,6 +41,7 @@ public class UserController {
     @ApiResponse(responseCode = "404", description = "User not found")
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUser(@PathVariable("id") UUID id) {
+    	log.debug("GET /api/users/{}", id);
         return ResponseEntity.ok(userService.getUserById(id));
     }
 
@@ -47,6 +52,7 @@ public class UserController {
     })
     @PutMapping("/{id}")
     public ResponseEntity<UserResponse> updateUser(@PathVariable("id") UUID id, @Valid @RequestBody UpdateUserRequest request) {
+    	log.info("PUT /api/users/{}", id);
         return ResponseEntity.ok(userService.updateUser(id, request));
     }
 
@@ -54,6 +60,7 @@ public class UserController {
     @ApiResponse(responseCode = "404", description = "User not found")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable("id") UUID id) {
+    	log.info("DELETE /api/users/{}", id);
         userService.deleteUser(id);
         return ResponseEntity.noContent().build();
     }
@@ -65,6 +72,7 @@ public class UserController {
     })
     @PostMapping("/{id}/addresses")
     public ResponseEntity<SavedAddressResponse> addAddress(@PathVariable("id") UUID id, @Valid @RequestBody SavedAddressRequest request) {
+    	log.info("POST /api/users/{}/addresses", id);
         SavedAddressResponse response = userService.addAddress(id, request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -73,6 +81,7 @@ public class UserController {
     @ApiResponse(responseCode = "404", description = "User not found")
     @GetMapping("/{id}/addresses")
     public ResponseEntity<List<SavedAddressResponse>> getUserAddresses(@PathVariable("id") UUID id) {
+    	log.debug("GET /api/users/{}/addresses", id);
         return ResponseEntity.ok(userService.getUserAddresses(id));
     }
 
@@ -80,6 +89,7 @@ public class UserController {
     @ApiResponse(responseCode = "404", description = "User or Address not found")
     @DeleteMapping("/{id}/addresses/{addressId}")
     public ResponseEntity<Void> deleteAddress(@PathVariable("id") UUID id, @PathVariable("addressId") UUID addressId) {
+    	log.info("DELETE /api/users/{}/addresses/{}", id, addressId);
         userService.deleteAddress(id, addressId);
         return ResponseEntity.noContent().build();
     }
